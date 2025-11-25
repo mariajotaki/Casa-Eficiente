@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -126,37 +127,29 @@ export default function ReportsPage() {
                 <div className="grid gap-6 md:grid-cols-2">
                     <div>
                         <h3 className="text-lg font-semibold mb-2">Consumo dos Eletrodomésticos</h3>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Eletrodoméstico</TableHead>
-                                    <TableHead className="text-right">Consumo Mensal</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {selectedRoomAppliances.map(app => (
-                                    <TableRow key={app.id}>
-                                        <TableCell>{app.name}</TableCell>
-                                        <TableCell className="text-right">{app.consumption.toFixed(2)} kWh</TableCell>
+                        {selectedRoomAppliances.length > 0 ? (
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Eletrodoméstico</TableHead>
+                                        <TableHead className="text-right">Consumo Mensal</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
+                                </TableHeader>
+                                <TableBody>
+                                    {selectedRoomAppliances.map(app => (
+                                        <TableRow key={app.id}>
+                                            <TableCell>{app.name}</TableCell>
+                                            <TableCell className="text-right">{app.consumption.toFixed(2)} kWh</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        ) : (
+                            <p className="text-sm text-muted-foreground text-center mt-4">Nenhum eletrodoméstico neste cômodo.</p>
+                        )}
                     </div>
                     <div>
-                        {highestConsumptionAppliance && (
-                            <Card className="mb-6 bg-amber-50 border-amber-200">
-                                <CardHeader>
-                                    <CardTitle className="text-lg">Maior Vilão do Consumo</CardTitle>
-                                    <CardDescription>Neste cômodo, o item que mais consome é:</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-2xl font-bold text-amber-800">{highestConsumptionAppliance.name}</p>
-                                    <p className="font-semibold">{highestConsumptionAppliance.consumption.toFixed(2)} kWh/mês</p>
-                                </CardContent>
-                            </Card>
-                        )}
-                        <SavingsTips roomId={selectedRoom.id} />
+                        <SavingsTips appliance={highestConsumptionAppliance} />
                     </div>
                 </div>
               )}
