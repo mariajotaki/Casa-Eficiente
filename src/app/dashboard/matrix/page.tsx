@@ -9,9 +9,9 @@ export default function MatrixPage() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 flex items-center justify-center h-full">
-        <Card className="w-full max-w-2xl">
+        <Card className="w-full max-w-4xl">
           <CardHeader>
-            <CardTitle className="text-2xl text-center">Matriz Energética Brasileira 2024</CardTitle>
+            <CardTitle className="text-2xl text-center">Matriz Energética Brasileira 2023</CardTitle>
             <CardDescription className="text-center">Fonte: Balanço Energético Nacional 2024 (ano base 2023) - EPE</CardDescription>
           </CardHeader>
           <CardContent>
