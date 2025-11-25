@@ -53,7 +53,7 @@ export default function WelcomePage() {
               <h3 className="text-3xl font-bold font-headline">Funcionalidades Principais</h3>
               <p className="mt-2 text-lg text-muted-foreground">Tudo o que você precisa para uma casa mais eficiente.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card>
                 <CardHeader className="items-center">
                   <div className="p-4 bg-primary/20 rounded-full">
@@ -74,17 +74,6 @@ export default function WelcomePage() {
                 </CardHeader>
                 <CardContent className="text-center">
                   <p>Visualize gráficos e tabelas do seu consumo por cômodo e por aparelho elétrico.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="items-center">
-                  <div className="p-4 bg-primary/20 rounded-full">
-                    <Zap className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <CardTitle className="mt-4">Dicas com IA</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center">
-                  <p>Receba dicas inteligentes e um plano de economia gerado por IA para reduzir seus custos.</p>
                 </CardContent>
               </Card>
             </div>
