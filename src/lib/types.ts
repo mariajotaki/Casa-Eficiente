@@ -30,8 +30,3 @@ export const TARIFF_FLAG_COSTS: Record<TariffFlag, number> = {
   amarela: 0.01874,
   vermelha: 0.09492,
 };
-
-export interface UserConfig {
-    baseKwhPrice: number;
-    tariffFlag: TariffFlag;
-}

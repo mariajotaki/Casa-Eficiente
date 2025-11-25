@@ -2,29 +2,18 @@
 'use client';
 
 import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
-import type { Room, Appliance, TariffFlag, UserConfig } from '@/lib/types';
+import type { Room, Appliance, TariffFlag } from '@/lib/types';
 import { calculateTotalConsumption, calculateEstimatedCost } from '@/lib/calculations';
 import { TARIFF_FLAG_COSTS } from '@/lib/types';
-import { useAuth, useCollection, useDoc, useFirestore } from '@/firebase';
-import { 
-  collection, 
-  doc, 
-  writeBatch, 
-  addDoc, 
-  updateDoc, 
-  deleteDoc,
-  query,
-  where,
-  getDocs
-} from 'firebase/firestore';
 
 interface EnergyState {
   rooms: Room[];
   appliances: Appliance[];
-  userConfig: UserConfig | null;
+  baseKwhPrice: number;
+  tariffFlag: TariffFlag;
   addRoom: (name: string) => void;
   updateRoom: (id: string, updates: Partial<Pick<Room, 'x' | 'y' | 'width' | 'height' | 'name'>>) => void;
-  deleteRoom: (id:string) => Promise<void>;
+  deleteRoom: (id:string) => void;
   addAppliance: (appliance: Omit<Appliance, 'id' | 'userId'>) => void;
   updateAppliance: (id: string, updates: Partial<Appliance>) => void;
   deleteAppliance: (id: string) => void;
@@ -37,91 +26,111 @@ interface EnergyState {
 
 const EnergyContext = createContext<EnergyState | null>(null);
 
+// This is a simplified unique ID generator.
+// For a real app, consider a more robust solution like UUID.
+const generateId = () => `id_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+
 const useEnergyStore = (): EnergyState => {
-  const { user } = useAuth();
-  const firestore = useFirestore();
+  const [rooms, setRooms] = useState<Room[]>([]);
+  const [appliances, setAppliances] = useState<Appliance[]>([]);
+  const [baseKwhPrice, setBaseKwhPriceState] = useState<number>(0.75);
+  const [tariffFlag, setTariffFlagState] = useState<TariffFlag>('verde');
+  
+  // Load from localStorage on initial render
+  useEffect(() => {
+    try {
+      const savedRooms = localStorage.getItem('energy-rooms');
+      const savedAppliances = localStorage.getItem('energy-appliances');
+      const savedConfig = localStorage.getItem('energy-config');
 
-  const userConfigRef = useMemo(() => user && firestore ? doc(firestore, 'userConfigs', user.uid) : null, [user, firestore]);
-  const { data: userConfig } = useDoc<UserConfig>(userConfigRef);
+      if (savedRooms) setRooms(JSON.parse(savedRooms));
+      if (savedAppliances) setAppliances(JSON.parse(savedAppliances));
+      if (savedConfig) {
+          const config = JSON.parse(savedConfig);
+          setBaseKwhPriceState(config.baseKwhPrice ?? 0.75);
+          setTariffFlagState(config.tariffFlag ?? 'verde');
+      }
+    } catch (error) {
+        console.error("Failed to load state from localStorage", error);
+    }
+  }, []);
 
-  const roomsRef = useMemo(() => user && firestore ? collection(firestore, 'rooms') : null, [user, firestore]);
-  const roomsQuery = useMemo(() => roomsRef ? query(roomsRef, where('userId', '==', user?.uid)) : null, [roomsRef, user]);
-  const { data: rooms } = useCollection<Room>(roomsQuery);
+  // Save to localStorage whenever state changes
+  useEffect(() => {
+    try {
+      localStorage.setItem('energy-rooms', JSON.stringify(rooms));
+    } catch (error) {
+      console.error("Failed to save rooms to localStorage", error);
+    }
+  }, [rooms]);
 
-  const appliancesRef = useMemo(() => user && firestore ? collection(firestore, 'appliances') : null, [user, firestore]);
-  const appliancesQuery = useMemo(() => appliancesRef ? query(appliancesRef, where('userId', '==', user?.uid)) : null, [appliancesRef, user]);
-  const { data: appliances } = useCollection<Appliance>(appliancesQuery);
+  useEffect(() => {
+    try {
+        localStorage.setItem('energy-appliances', JSON.stringify(appliances));
+    } catch (error) {
+        console.error("Failed to save appliances to localStorage", error);
+    }
+  }, [appliances]);
 
-  const baseKwhPrice = userConfig?.baseKwhPrice ?? 0.75;
-  const tariffFlag = userConfig?.tariffFlag ?? 'verde';
+   useEffect(() => {
+    try {
+        const config = { baseKwhPrice, tariffFlag };
+        localStorage.setItem('energy-config', JSON.stringify(config));
+    } catch (error) {
+        console.error("Failed to save config to localStorage", error);
+    }
+  }, [baseKwhPrice, tariffFlag]);
 
-  const addRoom = async (name: string) => {
-    if (!firestore || !user || !roomsRef) return;
-    const newRoom: Omit<Room, 'id'> = {
-      userId: user.uid,
+
+  const addRoom = (name: string) => {
+    const newRoom: Room = {
+      id: generateId(),
+      userId: 'local_user', // Placeholder for local usage
       name,
       x: 50,
       y: 50,
       width: 150,
       height: 100,
     };
-    await addDoc(roomsRef, newRoom);
+    setRooms(prev => [...prev, newRoom]);
   };
 
-  const updateRoom = async (id: string, updates: Partial<Pick<Room, 'x' | 'y' | 'width' | 'height' | 'name'>>) => {
-    if (!firestore) return;
-    const roomDocRef = doc(firestore, 'rooms', id);
-    await updateDoc(roomDocRef, updates);
+  const updateRoom = (id: string, updates: Partial<Pick<Room, 'x' | 'y' | 'width' | 'height' | 'name'>>) => {
+    setRooms(prev => prev.map(r => r.id === id ? { ...r, ...updates } : r));
   };
 
-  const deleteRoom = async (id: string) => {
-    if (!firestore) return;
-    const batch = writeBatch(firestore);
-
-    // Delete room
-    const roomDocRef = doc(firestore, 'rooms', id);
-    batch.delete(roomDocRef);
-
-    // Find and delete appliances in that room
-    const q = query(collection(firestore, 'appliances'), where('roomId', '==', id), where('userId', '==', user?.uid));
-    const querySnapshot = await getDocs(q);
-    querySnapshot.forEach((doc) => {
-      batch.delete(doc.ref);
-    });
-    
-    await batch.commit();
+  const deleteRoom = (id: string) => {
+    setRooms(prev => prev.filter(r => r.id !== id));
+    // Also delete appliances in that room
+    setAppliances(prev => prev.filter(a => a.roomId !== id));
   };
 
-  const addAppliance = async (appliance: Omit<Appliance, 'id' | 'userId'>) => {
-    if (!firestore || !user || !appliancesRef) return;
-    const newAppliance = { ...appliance, userId: user.uid };
-    await addDoc(appliancesRef, newAppliance);
+  const addAppliance = (appliance: Omit<Appliance, 'id' | 'userId'>) => {
+    const newAppliance: Appliance = { 
+        ...appliance, 
+        id: generateId(), 
+        userId: 'local_user' // Placeholder
+    };
+    setAppliances(prev => [...prev, newAppliance]);
   };
 
-  const updateAppliance = async (id: string, updates: Partial<Appliance>) => {
-    if (!firestore) return;
-    const applianceDocRef = doc(firestore, 'appliances', id);
-    await updateDoc(applianceDocRef, updates);
+  const updateAppliance = (id: string, updates: Partial<Appliance>) => {
+    setAppliances(prev => prev.map(a => a.id === id ? { ...a, ...updates } : a));
   };
 
-  const deleteAppliance = async (id: string) => {
-    if (!firestore) return;
-    const applianceDocRef = doc(firestore, 'appliances', id);
-    await deleteDoc(applianceDocRef);
-  };
-
-  const setBaseKwhPrice = async (price: number) => {
-    if (userConfigRef) {
-      await updateDoc(userConfigRef, { baseKwhPrice: price });
-    }
-  };
-
-  const setTariffFlag = async (flag: TariffFlag) => {
-    if (userConfigRef) {
-      await updateDoc(userConfigRef, { tariffFlag: flag });
-    }
+  const deleteAppliance = (id: string) => {
+    setAppliances(prev => prev.filter(a => a.id !== id));
   };
   
+  const setBaseKwhPrice = (price: number) => {
+    setBaseKwhPriceState(price);
+  };
+  
+  const setTariffFlag = (flag: TariffFlag) => {
+    setTariffFlagState(flag);
+  };
+
   const effectiveKwhPrice = useMemo(() => {
     return baseKwhPrice + TARIFF_FLAG_COSTS[tariffFlag];
   }, [baseKwhPrice, tariffFlag]);
@@ -132,7 +141,8 @@ const useEnergyStore = (): EnergyState => {
   return {
     rooms,
     appliances,
-    userConfig,
+    baseKwhPrice,
+    tariffFlag,
     addRoom,
     updateRoom,
     deleteRoom,
@@ -143,7 +153,7 @@ const useEnergyStore = (): EnergyState => {
     setTariffFlag,
     totalConsumption,
     effectiveKwhPrice,
-    estimatedCost
+    estimatedCost,
   };
 };
 
