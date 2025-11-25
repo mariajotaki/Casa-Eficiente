@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useEnergy } from '@/hooks/use-energy-store';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { BarChart, PieChart, DonutChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
+import { BarChart, PieChart, Bar, Pie } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { calculateApplianceConsumption, calculateRoomConsumption } from '@/lib/calculations';
@@ -81,7 +82,7 @@ export default function ReportsPage() {
                 <ChartContainer config={chartConfig} className="h-[250px] w-full">
                   <BarChart accessibilityLayer data={chartData}>
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <BarChart dataKey="consumption" fill="var(--color-consumption)" radius={4} />
+                    <Bar dataKey="consumption" fill="var(--color-consumption)" radius={4} />
                   </BarChart>
                 </ChartContainer>
               </CardContent>
@@ -95,7 +96,7 @@ export default function ReportsPage() {
                 <ChartContainer config={chartConfig} className="h-[300px] w-full max-w-lg">
                   <PieChart>
                     <ChartTooltip content={<ChartTooltipContent nameKey="consumption" hideLabel />} />
-                    <PieChart data={chartData} dataKey="consumption" nameKey="room" cx="50%" cy="50%" />
+                    <Pie data={chartData} dataKey="consumption" nameKey="room" cx="50%" cy="50%" />
                     <ChartLegend content={<ChartLegendContent />} />
                   </PieChart>
                 </ChartContainer>
