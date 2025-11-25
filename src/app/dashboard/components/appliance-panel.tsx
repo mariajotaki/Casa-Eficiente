@@ -143,7 +143,7 @@ export function AppliancePanel({ selectedRoomId }: AppliancePanelProps) {
       </CardHeader>
       <CardContent className="flex-1 overflow-y-auto">
         {showForm ? (
-            <ApplianceForm room={selectedRoom} onDone={handleFormDone} applianceToEdit={applianceToedit} />
+            <ApplianceForm room={selectedRoom} onDone={handleFormDone} applianceToEdit={applianceToEdit} />
         ) : (
             <Button onClick={handleAddNew} className="w-full"><Plus className="mr-2 h-4 w-4" /> Adicionar Eletrodoméstico</Button>
         )}

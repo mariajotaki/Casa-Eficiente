@@ -1,11 +1,12 @@
 "use client"
 
-import { PieChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
+import { PieChart, Pie } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
 
 const chartData = [
   { source: 'Hidrelétrica', value: 62.9, fill: 'var(--color-hydro)' },
   { source: 'Gás Natural', value: 9.3, fill: 'var(--color-gas)' },
-  { source 'Eólica', value: 10.9, fill: 'var(--color-wind)' },
+  { source: 'Eólica', value: 10.9, fill: 'var(--color-wind)' },
   { source: 'Biomassa', value: 8.4, fill: 'var(--color-biomass)' },
   { source: 'Solar', value: 4.6, fill: 'var(--color-solar)' },
   { source: 'Outras', value: 3.9, fill: 'var(--color-other)' },
@@ -28,7 +29,7 @@ export function MatrixChart() {
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
             <PieChart>
                 <ChartTooltip content={<ChartTooltipContent nameKey="value" hideLabel />} />
-                <PieChart data={chartData} dataKey="value" nameKey="source" cx="50%" cy="50%" innerRadius={60} />
+                <Pie data={chartData} dataKey="value" nameKey="source" cx="50%" cy="50%" innerRadius={60} />
                 <ChartLegend content={<ChartLegendContent />} />
             </PieChart>
         </ChartContainer>
