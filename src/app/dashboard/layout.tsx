@@ -1,13 +1,66 @@
+
+'use client';
+
 import { EnergyProvider } from '@/hooks/use-energy-store';
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
-import { BarChart2, LayoutTemplate, Zap } from 'lucide-react';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter } from '@/components/ui/sidebar';
+import { BarChart2, LayoutTemplate, Zap, LogOut } from 'lucide-react';
 import Link from 'next/link';
+import { useAuth } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { getInitials } from '@/lib/utils';
+
+function Header() {
+  const { user, signOut } = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push('/login');
+  }
+
+  return (
+    <header className="border-b p-2 flex justify-between items-center">
+       <SidebarTrigger />
+       <div className="flex items-center gap-4">
+        {user && (
+          <>
+            <Avatar>
+              <AvatarFallback>{getInitials(user.displayName || user.email || '')}</AvatarFallback>
+            </Avatar>
+            <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sair">
+              <LogOut className="h-5 w-5" />
+            </Button>
+          </>
+        )}
+       </div>
+    </header>
+  )
+}
+
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  if (loading) {
+    return (
+        <div className="flex h-screen items-center justify-center">
+            <p>Carregando...</p>
+        </div>
+    );
+  }
+
+  if (!user) {
+    router.push('/login');
+    return null;
+  }
+
   return (
     <EnergyProvider>
       <SidebarProvider>
@@ -39,8 +92,11 @@ export default function DashboardLayout({
           </SidebarContent>
         </Sidebar>
         <SidebarInset>
-          <div className="flex-1 bg-background">
-            {children}
+          <div className="flex flex-col h-screen">
+            <Header />
+            <div className="flex-1 overflow-y-auto bg-background">
+              {children}
+            </div>
           </div>
         </SidebarInset>
       </SidebarProvider>

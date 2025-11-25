@@ -8,18 +8,21 @@ import { Trash } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface HousePlanProps {
+  rooms: Room[];
   selectedRoomId: string | null;
   setSelectedRoomId: (id: string | null) => void;
 }
 
-export function HousePlan({ selectedRoomId, setSelectedRoomId }: HousePlanProps) {
-  const { rooms, updateRoom, deleteRoom } = useEnergy();
+export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePlanProps) {
+  const { updateRoom, deleteRoom } = useEnergy();
   const [draggingRoom, setDraggingRoom] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>, room: Room) => {
     e.preventDefault();
     const target = e.currentTarget as HTMLDivElement;
     const rect = target.getBoundingClientRect();
+    const parentRect = (document.getElementById('house-plan-canvas') as HTMLDivElement).getBoundingClientRect();
+
     setDraggingRoom({
       id: room.id,
       offsetX: e.clientX - rect.left,
@@ -37,28 +40,14 @@ export function HousePlan({ selectedRoomId, setSelectedRoomId }: HousePlanProps)
     const canvasRect = canvas.getBoundingClientRect();
     const newX = e.clientX - canvasRect.left - draggingRoom.offsetX;
     const newY = e.clientY - canvasRect.top - draggingRoom.offsetY;
-
-    // We can update the UI directly for performance and batch the final update
-    const roomElement = document.getElementById(`room-${draggingRoom.id}`);
-    if (roomElement) {
-        roomElement.style.left = `${newX}px`;
-        roomElement.style.top = `${newY}px`;
-    }
-  }, [draggingRoom]);
-
-  const handleMouseUp = useCallback((e: MouseEvent) => {
-    if (!draggingRoom) return;
-
-    const canvas = document.getElementById('house-plan-canvas');
-    if (!canvas) return;
-    const canvasRect = canvas.getBoundingClientRect();
     
-    const newX = e.clientX - canvasRect.left - draggingRoom.offsetX;
-    const newY = e.clientY - canvasRect.top - draggingRoom.offsetY;
-
     updateRoom(draggingRoom.id, { x: newX, y: newY });
-    setDraggingRoom(null);
+
   }, [draggingRoom, updateRoom]);
+
+  const handleMouseUp = useCallback(() => {
+    setDraggingRoom(null);
+  }, []);
 
   useEffect(() => {
     if (draggingRoom) {
@@ -74,8 +63,8 @@ export function HousePlan({ selectedRoomId, setSelectedRoomId }: HousePlanProps)
       window.removeEventListener('mouseup', handleMouseUp);
     };
   }, [draggingRoom, handleMouseMove, handleMouseUp]);
-
-  const handleDelete = (e: React.MouseEvent, roomId: string) => {
+  
+    const handleDelete = (e: React.MouseEvent, roomId: string) => {
     e.stopPropagation();
     if (confirm("Tem certeza que deseja excluir este cômodo e todos os seus eletrodomésticos?")) {
       if(selectedRoomId === roomId) {

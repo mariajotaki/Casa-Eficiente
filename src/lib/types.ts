@@ -1,5 +1,6 @@
 export interface Room {
   id: string;
+  userId: string;
   name: string;
   x: number;
   y: number;
@@ -9,6 +10,7 @@ export interface Room {
 
 export interface Appliance {
   id: string;
+  userId: string;
   roomId: string;
   name: string;
   power: number; // in Watts
@@ -28,3 +30,8 @@ export const TARIFF_FLAG_COSTS: Record<TariffFlag, number> = {
   amarela: 0.01874,
   vermelha: 0.09492,
 };
+
+export interface UserConfig {
+    baseKwhPrice: number;
+    tariffFlag: TariffFlag;
+}

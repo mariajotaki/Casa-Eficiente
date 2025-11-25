@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Room": {
+            "title": "Room",
+            "description": "Represents a room in the user's house.",
+            "type": "object",
+            "properties": {
+                "userId": {
+                    "type": "string",
+                    "description": "The ID of the user who owns this room."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the room."
+                },
+                "x": {
+                    "type": "number",
+                    "description": "The x-coordinate of the room on the house plan."
+                },
+                "y": {
+                    "type": "number",
+                    "description": "The y-coordinate of the room on the house plan."
+                },
+                "width": {
+                    "type": "number",
+                    "description": "The width of the room on the house plan."
+                },
+                "height": {
+                    "type": "number",
+                    "description": "The height of the room on the house plan."
+                }
+            },
+            "required": ["userId", "name", "x", "y", "width", "height"]
+        },
+        "Appliance": {
+            "title": "Appliance",
+            "description": "Represents an electrical appliance in a room.",
+            "type": "object",
+            "properties": {
+                "userId": {
+                    "type": "string",
+                    "description": "The ID of the user who owns this appliance."
+                },
+                "roomId": {
+                    "type": "string",
+                    "description": "The ID of the room this appliance is in."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the appliance."
+                },
+                "power": {
+                    "type": "number",
+                    "description": "The power consumption in Watts."
+                },
+                "usageHours": {
+                    "type": "number",
+                    "description": "The daily usage in hours."
+                }
+            },
+            "required": ["userId", "roomId", "name", "power", "usageHours"]
+        },
+        "UserConfig": {
+            "title": "User Configuration",
+            "description": "Stores user-specific settings like tariff information.",
+            "type": "object",
+            "properties": {
+                "baseKwhPrice": {
+                    "type": "number",
+                    "description": "The base price per kWh."
+                },
+                "tariffFlag": {
+                    "type": "string",
+                    "description": "The current tariff flag.",
+                    "enum": ["verde", "amarela", "vermelha"]
+                }
+            }
+        }
+    },
+    "auth": {
+        "providers": ["google.com"]
+    },
+    "firestore": {
+        "/rooms/{roomId}": {
+            "schema": {
+                "$ref": "#/entities/Room"
+            },
+            "description": "Stores all the rooms created by users."
+        },
+        "/appliances/{applianceId}": {
+            "schema": {
+                "$ref": "#/entities/Appliance"
+            },
+            "description": "Stores all the appliances for all users."
+        },
+        "/userConfigs/{userId}": {
+            "schema": {
+                "$ref": "#/entities/UserConfig"
+            },
+            "description": "Stores individual user settings."
+        }
+    }
+}
