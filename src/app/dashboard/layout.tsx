@@ -31,8 +31,8 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Matriz Energética">
-                  <Link href="/dashboard/matrix"><Zap /> <span>Matriz Energética</span></Link>
+                <SidebarMenuButton asChild tooltip="Matrizes">
+                  <Link href="/dashboard/matrix"><Zap /> <span>Matrizes</span></Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

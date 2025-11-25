@@ -35,7 +35,7 @@ const chartConfig = {
 
 export function EnergyMatrixChart() {
     return (
-        <ChartContainer config={chartConfig} className="h-[300px] w-full">
+        <ChartContainer config={chartConfig} className="h-[400px] w-full">
             <PieChart>
                 <ChartTooltip content={<ChartTooltipContent nameKey="source" />} />
                 <Pie data={chartData} dataKey="value" nameKey="source" cx="50%" cy="50%" innerRadius={60} label={({ percent }) => `${(percent * 100).toFixed(1)}%`} labelLine={false}/>
