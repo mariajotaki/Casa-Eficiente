@@ -1,3 +1,4 @@
+
 "use client"
 
 import { PieChart, Pie } from 'recharts';
@@ -36,6 +37,24 @@ const chartConfig = {
   "Óleo diesel": { label: "Óleo diesel", color: "hsl(var(--color-eletrica-oleo-ref))" },
 };
 
+const RADIAN = Math.PI / 180;
+const renderCustomizedLabel = (props: any) => {
+  const { cx, cy, midAngle, innerRadius, outerRadius, percent, index, value } = props;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  let x = cx + radius * Math.cos(-midAngle * RADIAN);
+  let y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+  if (value === 0.6) {
+    y -= 5;
+  }
+
+  return (
+    <text x={x} y={y} fill="white" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
+      {`${(percent * 100).toFixed(1)}%`}
+    </text>
+  );
+};
+
 export function ElectricalMatrixChart() {
     return (
         <ChartContainer
@@ -53,8 +72,8 @@ export function ElectricalMatrixChart() {
                     nameKey="source"
                     innerRadius={60}
                     strokeWidth={5}
-                    label={({ percent }) => `${(percent * 100).toFixed(1)}%`}
                     labelLine={false}
+                    label={renderCustomizedLabel}
                 >
                 </Pie>
                 <div className="mt-4 text-center">
@@ -68,3 +87,4 @@ export function ElectricalMatrixChart() {
         </ChartContainer>
     );
 }
+
