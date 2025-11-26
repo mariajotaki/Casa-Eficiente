@@ -41,6 +41,28 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --color-petroleo: #b91c1c; /* vermelho escuro */
+    --color-cana: #f97316; /* laranja */
+    --color-hidraulica: #38bdf8; /* azul claro */
+    --color-gas: #14b8a6; /* verde-azulado */
+    --color-lenha: #22c55e; /* verde */
+    --color-outras-renovaveis: #a855f7; /* roxo */
+    --color-eolica-solar: #facc15; /* amarelo */
+    --color-carvao: #475569; /* cinza azulado escuro */
+    --color-nuclear: #1e3a8a; /* azul marinho */
+    --color-outras-nao-renovaveis: #fda4af; /* vermelho bem claro */
+
+    --color-petroleo-ref: 0 72% 42%;
+    --color-cana-ref: 24 95% 55%;
+    --color-hidraulica-ref: 204 94% 60%;
+    --color-gas-ref: 172 80% 40%;
+    --color-lenha-ref: 138 72% 45%;
+    --color-outras-renovaveis-ref: 268 91% 65%;
+    --color-eolica-solar-ref: 47 96% 52%;
+    --color-carvao-ref: 220 18% 35%;
+    --color-nuclear-ref: 224 64% 32%;
+    --color-outras-nao-renovaveis-ref: 352 95% 82%;
   }
   .dark {
     --background: 222.2 84% 4.9%;

@@ -21,16 +21,16 @@ const chartConfig = {
   value: {
     label: '%',
   },
-  "Petróleo e derivados": { label: 'Petróleo e derivados', color: 'hsl(var(--chart-1))' },
-  "Derivados da cana-de-açúcar": { label: 'Derivados da cana-de-açúcar', color: 'hsl(var(--chart-2))' },
-  "Hidráulica": { label: 'Hidráulica', color: 'hsl(var(--chart-3))' },
-  "Gás natural": { label: 'Gás natural', color: 'hsl(var(--chart-4))' },
-  "Lenha e carvão vegetal": { label: 'Lenha e carvão vegetal', color: 'hsl(var(--chart-5))' },
-  "Outras renováveis": { label: 'Outras renováveis', color: 'hsl(var(--accent))' },
-  "Eólica e solar": { label: 'Eólica e solar', color: 'hsl(var(--primary))' },
-  "Carvão mineral": { label: 'Carvão mineral', color: 'hsl(var(--secondary))' },
-  "Nuclear": { label: 'Nuclear', color: 'hsl(var(--muted))' },
-  "Outras não renováveis": { label: 'Outras não renováveis', color: 'hsl(var(--foreground))' },
+  "Petróleo e derivados": { label: "Petróleo e derivados", color: "hsl(var(--color-petroleo-ref))" },
+  "Derivados da cana-de-açúcar": { label: "Derivados da cana-de-açúcar", color: "hsl(var(--color-cana-ref))" },
+  "Hidráulica": { label: "Hidráulica", color: "hsl(var(--color-hidraulica-ref))" },
+  "Gás natural": { label: "Gás natural", color: "hsl(var(--color-gas-ref))" },
+  "Lenha e carvão vegetal": { label: "Lenha e carvão vegetal", color: "hsl(var(--color-lenha-ref))" },
+  "Outras renováveis": { label: "Outras renováveis", color: "hsl(var(--color-outras-renovaveis-ref))" },
+  "Eólica e solar": { label: "Eólica e solar", color: "hsl(var(--color-eolica-solar-ref))" },
+  "Carvão mineral": { label: "Carvão mineral", color: "hsl(var(--color-carvao-ref))" },
+  "Nuclear": { label: "Nuclear", color: "hsl(var(--color-nuclear-ref))" },
+  "Outras não renováveis": { label: "Outras não renováveis", color: "hsl(var(--color-outras-nao-renovaveis-ref))" },
 };
 
 export function EnergyMatrixChart() {
