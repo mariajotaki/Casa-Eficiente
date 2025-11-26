@@ -26,7 +26,7 @@ export function DashboardHeader() {
   return (
     <header className="border-b p-4">
       <TooltipProvider>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
           {/* Card Consumo Total */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -52,58 +52,60 @@ export function DashboardHeader() {
           </Card>
 
           {/* Coluna de Configuração de Preço */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-            <div className="space-y-2">
-              <Label htmlFor="kwh-price">Preço do kWh (base)</Label>
-              <Input 
-                id="kwh-price" 
-                type="number"
-                value={baseKwhPrice}
-                onChange={(e) => setBaseKwhPrice(parseFloat(e.target.value) || 0)}
-                step="0.01"
-                placeholder="0,75"
-              />
-              <p className="text-xs text-muted-foreground">
-                Valor base sem taxas.
-              </p>
-            </div>
-            
-            <div className="flex items-center justify-center pt-6">
-                <Plus className="h-5 w-5 text-muted-foreground" />
-            </div>
+          <div className="lg:col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-end gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="kwh-price">Preço do kWh (base)</Label>
+                  <Input 
+                    id="kwh-price" 
+                    type="number"
+                    value={baseKwhPrice}
+                    onChange={(e) => setBaseKwhPrice(parseFloat(e.target.value) || 0)}
+                    step="0.01"
+                    placeholder="0,75"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Valor base sem taxas.
+                  </p>
+                </div>
+                
+                <div className="flex items-center justify-center pb-9">
+                    <Plus className="h-5 w-5 text-muted-foreground" />
+                </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="tariff-flag">Bandeira Tarifária</Label>
-              <Select value={tariffFlag} onValueChange={(value: TariffFlag) => setTariffFlag(value)}>
-                <SelectTrigger id="tariff-flag">
-                  <SelectValue placeholder="Selecione a bandeira" />
-                </SelectTrigger>
-                <SelectContent>
-                  {TARIFF_FLAG_OPTIONS.map(option => (
-                    <SelectItem key={option.value} value={option.value}>
-                      <div className="flex items-center justify-between w-full">
-                        <span>{option.label}</span>
-                         <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Info className="h-4 w-4 text-muted-foreground ml-2" />
-                          </TooltipTrigger>
-                          <TooltipContent side="right">
-                            <p>{option.description}</p>
-                          </TooltipContent>
-                        </Tooltip>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-               <p className="text-xs text-muted-foreground">Acréscimo de {tariffCost.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+                <div className="space-y-2">
+                  <Label htmlFor="tariff-flag">Bandeira Tarifária</Label>
+                  <Select value={tariffFlag} onValueChange={(value: TariffFlag) => setTariffFlag(value)}>
+                    <SelectTrigger id="tariff-flag">
+                      <SelectValue placeholder="Selecione a bandeira" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {TARIFF_FLAG_OPTIONS.map(option => (
+                        <SelectItem key={option.value} value={option.value}>
+                          <div className="flex items-center justify-between w-full">
+                            <span>{option.label}</span>
+                             <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Info className="h-4 w-4 text-muted-foreground ml-2" />
+                              </TooltipTrigger>
+                              <TooltipContent side="right">
+                                <p>{option.description}</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                   <p className="text-xs text-muted-foreground">Acréscimo de {tariffCost.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+                </div>
+            </div>
+             <div className="flex items-center justify-end mt-4 text-sm font-medium">
+                <Equal className="h-4 w-4 text-muted-foreground mr-2" />
+                <span className="text-muted-foreground mr-1">Preço Final do kWh:</span>
+                <span className="font-bold text-lg">{effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 5 })}</span>
             </div>
           </div>
-        </div>
-        <div className="flex items-center justify-end mt-4 text-sm font-medium">
-            <Equal className="h-4 w-4 text-muted-foreground mr-2" />
-            <span className="text-muted-foreground mr-1">Preço Final do kWh:</span>
-            <span className="font-bold text-lg">{effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 5 })}</span>
         </div>
       </TooltipProvider>
     </header>
