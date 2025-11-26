@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, BarChart2, LayoutTemplate, Zap } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowRight, LayoutTemplate, Zap } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function WelcomePage() {
@@ -68,7 +68,7 @@ export default function WelcomePage() {
               <Card>
                 <CardHeader className="items-center">
                    <div className="p-4 bg-primary/20 rounded-full">
-                    <BarChart2 className="h-8 w-8 text-primary-foreground" />
+                    <Zap className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <CardTitle className="mt-4">Relatórios Detalhados</CardTitle>
                 </CardHeader>
