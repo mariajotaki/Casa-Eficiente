@@ -131,16 +131,17 @@ const useEnergyStore = (): EnergyState => {
   
   const setTariffFlag = (flag: TariffFlag) => {
     setTariffFlagState(flag);
-    const tariffCost = TARIFF_FLAG_COSTS[flag] || 0;
-    // When a flag is selected, update the base price input
-    // The green flag has a cost of 0, so it won't change the price unless the user has manually set it to something else
-    if (tariffCost > 0) {
-        setBaseKwhPriceState(tariffCost);
+    const tariffCost = TARIFF_FLAG_COSTS[flag];
+    
+    // If the flag is not green, update the price input with the tariff's cost.
+    // If it's green, do nothing, preserving the user's manual input.
+    if (flag !== 'verde') {
+      setBaseKwhPriceState(tariffCost);
     }
   };
 
   const effectiveKwhPrice = useMemo(() => {
-    // The baseKwhPrice now holds the correct value, either from manual input or from the tariff flag selection.
+    // The baseKwhPrice now holds the correct value, either from the tariff flag or manual input.
     return baseKwhPrice;
   }, [baseKwhPrice]);
   

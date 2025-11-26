@@ -57,7 +57,7 @@ export function DashboardHeader() {
               placeholder="0,75"
             />
             <p className="text-xs text-muted-foreground">
-              Preço efetivo usado no cálculo: {effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              O valor final do kWh para cálculo.
             </p>
           </div>
           <div className="space-y-2">
