@@ -132,13 +132,18 @@ const useEnergyStore = (): EnergyState => {
   
   const setTariffFlag = (flag: TariffFlag) => {
     setTariffFlagState(flag);
+    if (flag !== 'verde') {
+      setBaseKwhPriceState(TARIFF_FLAG_COSTS[flag]);
+    } else {
+      setBaseKwhPriceState(0);
+    }
   };
 
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag], [tariffFlag]);
 
   const effectiveKwhPrice = useMemo(() => {
-    return baseKwhPrice + tariffCost;
-  }, [baseKwhPrice, tariffCost]);
+    return baseKwhPrice;
+  }, [baseKwhPrice]);
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);
   const estimatedCost = useMemo(() => calculateEstimatedCost(totalConsumption, effectiveKwhPrice), [totalConsumption, effectiveKwhPrice]);
