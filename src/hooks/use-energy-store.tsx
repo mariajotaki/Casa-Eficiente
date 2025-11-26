@@ -52,13 +52,15 @@ const useEnergyStore = (): EnergyState => {
           if (typeof config.baseKwhPrice === 'number') {
             setBaseKwhPrice(config.baseKwhPrice);
           } else {
-            setBaseKwhPrice(0.75);
+            setBaseKwhPrice(0.75); // Fallback if property doesn't exist
           }
 
-          const flag = config.tariffFlag ?? 'verde';
+          const flag = config.tariffFlag;
           // Ensure that the tariff flag exists in our options before setting
-          if (Object.keys(TARIFF_FLAG_COSTS).includes(flag)) {
+          if (flag && Object.keys(TARIFF_FLAG_COSTS).includes(flag)) {
             setTariffFlag(flag as TariffFlag);
+          } else {
+            setTariffFlag('verde');
           }
       }
     } catch (error) {
