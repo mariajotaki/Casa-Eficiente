@@ -1,6 +1,6 @@
 "use client"
 
-import { PieChart, Pie } from 'recharts';
+import { PieChart, Pie, Cell, Label } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
 
 const chartData = [
@@ -32,6 +32,26 @@ const chartConfig = {
     "Outras não renováveis": { label: "Outras não renováveis", color: "hsl(var(--color-outras-nao-renovaveis-ref))" },
 };
 
+const RADIAN = Math.PI / 180;
+const renderCustomizedLabel = (props: any) => {
+  const { cx, cy, midAngle, innerRadius, outerRadius, percent, index, value } = props;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  let x = cx + radius * Math.cos(-midAngle * RADIAN);
+  let y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+  // Apply a vertical offset for the small 0.6% slice
+  if (value === 0.6) {
+    y -= 5; // Move label 5px up
+  }
+
+  return (
+    <text x={x} y={y} fill="white" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
+      {`${(percent * 100).toFixed(1)}%`}
+    </text>
+  );
+};
+
+
 export function EnergyMatrixChart() {
     return (
         <ChartContainer
@@ -49,8 +69,8 @@ export function EnergyMatrixChart() {
                     nameKey="source"
                     innerRadius={60}
                     strokeWidth={5}
-                    label={({ percent }) => `${(percent * 100).toFixed(1)}%`}
                     labelLine={false}
+                    label={renderCustomizedLabel}
                 >
                 </Pie>
                 <div className="mt-4 text-center">
@@ -58,7 +78,7 @@ export function EnergyMatrixChart() {
                 </div>
                 <ChartLegend
                     content={<ChartLegendContent nameKey="source" />}
-                    className="mt-1 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1"
+                    className="mt-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-1"
                 />
             </PieChart>
         </ChartContainer>
