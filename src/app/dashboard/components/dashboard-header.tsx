@@ -97,7 +97,7 @@ export function DashboardHeader() {
                       ))}
                     </SelectContent>
                   </Select>
-                   <p className="text-xs text-muted-foreground">Acréscimo de {tariffCost.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+                   <p className="text-xs text-muted-foreground">Acréscimo de {tariffCost.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 5 })}</p>
                 </div>
             </div>
              <div className="flex items-center justify-end mt-4 text-sm font-medium">
