@@ -53,11 +53,11 @@ export function DashboardHeader() {
               type="number"
               value={baseKwhPrice}
               onChange={(e) => setBaseKwhPrice(parseFloat(e.target.value) || 0)}
-              step="0.01"
+              step="0.00001"
               placeholder="0,75"
             />
             <p className="text-xs text-muted-foreground">
-              Preço efetivo: {effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              Preço efetivo usado no cálculo: {effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
             </p>
           </div>
           <div className="space-y-2">
@@ -84,7 +84,7 @@ export function DashboardHeader() {
                 ))}
               </SelectContent>
             </Select>
-             <p className="text-xs text-muted-foreground">O valor da bandeira é somado ao preço base.</p>
+             <p className="text-xs text-muted-foreground">Atualiza o preço base com o valor da bandeira.</p>
           </div>
         </div>
       </TooltipProvider>

@@ -131,13 +131,18 @@ const useEnergyStore = (): EnergyState => {
   
   const setTariffFlag = (flag: TariffFlag) => {
     setTariffFlagState(flag);
+    const tariffCost = TARIFF_FLAG_COSTS[flag] || 0;
+    // When a flag is selected, update the base price input
+    // The green flag has a cost of 0, so it won't change the price unless the user has manually set it to something else
+    if (tariffCost > 0) {
+        setBaseKwhPriceState(tariffCost);
+    }
   };
 
   const effectiveKwhPrice = useMemo(() => {
-    const tariffCost = TARIFF_FLAG_COSTS[tariffFlag] || 0;
-    // O preço final será o valor da bandeira + o preço base.
-    return baseKwhPrice + tariffCost;
-  }, [baseKwhPrice, tariffFlag]);
+    // The baseKwhPrice now holds the correct value, either from manual input or from the tariff flag selection.
+    return baseKwhPrice;
+  }, [baseKwhPrice]);
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);
   const estimatedCost = useMemo(() => calculateEstimatedCost(totalConsumption, effectiveKwhPrice), [totalConsumption, effectiveKwhPrice]);
