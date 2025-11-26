@@ -142,8 +142,10 @@ const useEnergyStore = (): EnergyState => {
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag] || 0, [tariffFlag]);
 
   const effectiveKwhPrice = useMemo(() => {
-    return (baseKwhPrice || 0) + tariffCost;
+    const price = Number(baseKwhPrice);
+    return (isNaN(price) ? 0 : price) + tariffCost;
   }, [baseKwhPrice, tariffCost]);
+  
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);
   const estimatedCost = useMemo(() => calculateEstimatedCost(totalConsumption, effectiveKwhPrice), [totalConsumption, effectiveKwhPrice]);
