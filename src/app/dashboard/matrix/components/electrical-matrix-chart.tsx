@@ -87,4 +87,3 @@ export function ElectricalMatrixChart() {
         </ChartContainer>
     );
 }
-
