@@ -74,16 +74,16 @@ export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePla
         let newHeight = resizingRoom.startHeight;
 
         if (resizingRoom.direction.includes('Right')) {
-            newWidth += dx;
+            newWidth = resizingRoom.startWidth + dx;
         } else if (resizingRoom.direction.includes('Left')) {
-            newWidth -= dx;
+            newWidth = resizingRoom.startWidth - dx;
             newX = resizingRoom.startRoomX + dx;
         }
 
         if (resizingRoom.direction.includes('Bottom')) {
-            newHeight += dy;
+            newHeight = resizingRoom.startHeight + dy;
         } else if (resizingRoom.direction.includes('Top')) {
-            newHeight -= dy;
+            newHeight = resizingRoom.startHeight - dy;
             newY = resizingRoom.startRoomY + dy;
         }
         
