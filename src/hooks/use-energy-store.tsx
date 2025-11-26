@@ -50,7 +50,10 @@ const useEnergyStore = (): EnergyState => {
           const config = JSON.parse(savedConfig);
           setBaseKwhPrice(config.baseKwhPrice ?? 0.75);
           const flag = config.tariffFlag ?? 'verde';
-          setTariffFlag(flag);
+          // Ensure that the tariff flag exists in our options before setting
+          if (Object.keys(TARIFF_FLAG_COSTS).includes(flag)) {
+            setTariffFlag(flag as TariffFlag);
+          }
       }
     } catch (error) {
         console.error("Failed to load state from localStorage", error);
@@ -125,9 +128,10 @@ const useEnergyStore = (): EnergyState => {
   };
   
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag] || 0, [tariffFlag]);
-
+  
+  // The effective price is ALWAYS the base price plus the cost of the tariff flag.
+  // For the green flag, tariffCost is 0, so effectiveKwhPrice equals baseKwhPrice.
   const effectiveKwhPrice = useMemo(() => {
-    // The effective price is the base price plus the cost of the tariff flag.
     return (baseKwhPrice || 0) + tariffCost;
   }, [baseKwhPrice, tariffCost]);
   
