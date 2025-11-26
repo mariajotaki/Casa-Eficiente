@@ -19,7 +19,7 @@ type ResizeDirection = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePlanProps) {
   const { updateRoom, deleteRoom } = useEnergy();
   const [draggingRoom, setDraggingRoom] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
-  const [resizingRoom, setResizingRoom] = useState<{ id: string, direction: ResizeDirection, startX: number, startY: number, startWidth: number, startHeight: number } | null>(null);
+  const [resizingRoom, setResizingRoom] = useState<{ id: string, direction: ResizeDirection, startX: number, startY: number, startWidth: number, startHeight: number, startRoomX: number, startRoomY: number } | null>(null);
 
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>, room: Room) => {
@@ -47,7 +47,9 @@ export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePla
       startX: e.clientX,
       startY: e.clientY,
       startWidth: room.width,
-      startHeight: room.height
+      startHeight: room.height,
+      startRoomX: room.x,
+      startRoomY: room.y,
     });
     setSelectedRoomId(room.id);
   };
@@ -65,6 +67,9 @@ export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePla
     } else if (resizingRoom) {
         const dx = e.clientX - resizingRoom.startX;
         const dy = e.clientY - resizingRoom.startY;
+        
+        let newX = resizingRoom.startRoomX;
+        let newY = resizingRoom.startRoomY;
         let newWidth = resizingRoom.startWidth;
         let newHeight = resizingRoom.startHeight;
 
@@ -72,19 +77,31 @@ export function HousePlan({ rooms, selectedRoomId, setSelectedRoomId }: HousePla
             newWidth += dx;
         } else if (resizingRoom.direction.includes('Left')) {
             newWidth -= dx;
+            newX = resizingRoom.startRoomX + dx;
         }
 
         if (resizingRoom.direction.includes('Bottom')) {
             newHeight += dy;
         } else if (resizingRoom.direction.includes('Top')) {
             newHeight -= dy;
+            newY = resizingRoom.startRoomY + dy;
         }
         
         // Prevent negative dimensions
-        newWidth = Math.max(50, newWidth);
-        newHeight = Math.max(50, newHeight);
+        if (newWidth < 50) {
+            newWidth = 50;
+            if (resizingRoom.direction.includes('Left')) {
+                newX = resizingRoom.startRoomX + resizingRoom.startWidth - 50;
+            }
+        }
+        if (newHeight < 50) {
+            newHeight = 50;
+            if (resizingRoom.direction.includes('Top')) {
+                newY = resizingRoom.startRoomY + resizingRoom.startHeight - 50;
+            }
+        }
 
-        updateRoom(resizingRoom.id, { width: newWidth, height: newHeight });
+        updateRoom(resizingRoom.id, { x: newX, y: newY, width: newWidth, height: newHeight });
     }
   }, [draggingRoom, resizingRoom, updateRoom]);
 
