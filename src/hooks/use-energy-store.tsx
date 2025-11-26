@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
@@ -35,8 +34,8 @@ const generateId = () => `id_${Date.now()}_${Math.random().toString(36).substr(2
 const useEnergyStore = (): EnergyState => {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [appliances, setAppliances] = useState<Appliance[]>([]);
-  const [baseKwhPrice, setBaseKwhPriceState] = useState<number>(0.75);
-  const [tariffFlag, setTariffFlagState] = useState<TariffFlag>('verde');
+  const [baseKwhPrice, setBaseKwhPrice] = useState<number>(0.75);
+  const [tariffFlag, setTariffFlag] = useState<TariffFlag>('verde');
   
   // Load from localStorage on initial render
   useEffect(() => {
@@ -49,10 +48,10 @@ const useEnergyStore = (): EnergyState => {
       if (savedAppliances) setAppliances(JSON.parse(savedAppliances));
       if (savedConfig) {
           const config = JSON.parse(savedConfig);
-          setBaseKwhPriceState(config.baseKwhPrice ?? 0.75);
+          setBaseKwhPrice(config.baseKwhPrice ?? 0.75);
           // Fallback for old 'vermelha' value
           const flag = config.tariffFlag === 'vermelha' ? 'vermelha_p1' : (config.tariffFlag ?? 'verde');
-          setTariffFlagState(flag);
+          setTariffFlag(flag);
       }
     } catch (error) {
         console.error("Failed to load state from localStorage", error);
@@ -126,14 +125,6 @@ const useEnergyStore = (): EnergyState => {
     setAppliances(prev => prev.filter(a => a.id !== id));
   };
   
-  const setBaseKwhPrice = (price: number) => {
-    setBaseKwhPriceState(price);
-  };
-  
-  const setTariffFlag = (flag: TariffFlag) => {
-    setTariffFlagState(flag);
-  };
-
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag] || 0, [tariffFlag]);
 
   const effectiveKwhPrice = useMemo(() => {
