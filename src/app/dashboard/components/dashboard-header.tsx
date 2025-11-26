@@ -65,7 +65,7 @@ export function DashboardHeader() {
                     placeholder="0,75"
                   />
                   <p className="text-xs text-muted-foreground">
-                    Valor base sem taxas.
+                    Valor base da sua região.
                   </p>
                 </div>
                 
@@ -82,11 +82,11 @@ export function DashboardHeader() {
                     <SelectContent>
                       {TARIFF_FLAG_OPTIONS.map(option => (
                         <SelectItem key={option.value} value={option.value}>
-                          <div className="flex items-center justify-between w-full">
+                          <div className="flex items-center gap-2">
                             <span>{option.label}</span>
                              <Tooltip>
                               <TooltipTrigger asChild>
-                                <Info className="h-4 w-4 text-muted-foreground ml-2" />
+                                <Info className="h-4 w-4 text-muted-foreground" />
                               </TooltipTrigger>
                               <TooltipContent side="right">
                                 <p>{option.description}</p>
