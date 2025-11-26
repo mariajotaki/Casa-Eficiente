@@ -57,7 +57,7 @@ export function EnergyMatrixChart() {
     return (
         <ChartContainer
             config={chartConfig}
-            className="mx-auto aspect-square w-full"
+            className="mx-auto aspect-square h-full max-h-[450px]"
         >
             <PieChart>
                 <ChartTooltip
