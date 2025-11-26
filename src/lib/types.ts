@@ -17,16 +17,18 @@ export interface Appliance {
   usageHours: number; // hours per day
 }
 
-export type TariffFlag = 'verde' | 'amarela' | 'vermelha';
+export type TariffFlag = 'verde' | 'amarela' | 'vermelha_p1' | 'vermelha_p2';
 
-export const TARIFF_FLAG_OPTIONS: { value: TariffFlag, label: string }[] = [
-  { value: 'verde', label: 'Bandeira Verde' },
-  { value: 'amarela', label: 'Bandeira Amarela' },
-  { value: 'vermelha', label: 'Bandeira Vermelha' },
+export const TARIFF_FLAG_OPTIONS: { value: TariffFlag, label: string, description: string }[] = [
+  { value: 'verde', label: 'Bandeira Verde', description: 'A tarifa não sofre nenhum acréscimo.' },
+  { value: 'amarela', label: 'Bandeira Amarela', description: 'Acréscimo de R$ 0,01885 por kWh.' },
+  { value: 'vermelha_p1', label: 'Bandeira Vermelha - Patamar 1', description: 'Acréscimo de R$ 0,04463 por kWh.' },
+  { value: 'vermelha_p2', label: 'Bandeira Vermelha - Patamar 2', description: 'Acréscimo de R$ 0,07877 por kWh.' },
 ];
 
 export const TARIFF_FLAG_COSTS: Record<TariffFlag, number> = {
   verde: 0,
-  amarela: 0.01874,
-  vermelha: 0.09492,
+  amarela: 0.01885,
+  vermelha_p1: 0.04463,
+  vermelha_p2: 0.07877,
 };

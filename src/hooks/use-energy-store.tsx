@@ -49,7 +49,9 @@ const useEnergyStore = (): EnergyState => {
       if (savedConfig) {
           const config = JSON.parse(savedConfig);
           setBaseKwhPriceState(config.baseKwhPrice ?? 0.75);
-          setTariffFlagState(config.tariffFlag ?? 'verde');
+          // Fallback for old 'vermelha' value
+          const flag = config.tariffFlag === 'vermelha' ? 'vermelha_p1' : (config.tariffFlag ?? 'verde');
+          setTariffFlagState(flag);
       }
     } catch (error) {
         console.error("Failed to load state from localStorage", error);
@@ -132,7 +134,7 @@ const useEnergyStore = (): EnergyState => {
   };
 
   const effectiveKwhPrice = useMemo(() => {
-    return baseKwhPrice + TARIFF_FLAG_COSTS[tariffFlag];
+    return baseKwhPrice + (TARIFF_FLAG_COSTS[tariffFlag] || 0);
   }, [baseKwhPrice, tariffFlag]);
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);
