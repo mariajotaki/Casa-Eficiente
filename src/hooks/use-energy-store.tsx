@@ -134,7 +134,9 @@ const useEnergyStore = (): EnergyState => {
   };
 
   const effectiveKwhPrice = useMemo(() => {
-    return baseKwhPrice + (TARIFF_FLAG_COSTS[tariffFlag] || 0);
+    const tariffCost = TARIFF_FLAG_COSTS[tariffFlag] || 0;
+    // O preço final será o valor da bandeira + o preço base.
+    return baseKwhPrice + tariffCost;
   }, [baseKwhPrice, tariffFlag]);
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);

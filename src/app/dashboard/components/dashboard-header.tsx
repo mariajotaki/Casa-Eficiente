@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEnergy } from '@/hooks/use-energy-store';
@@ -55,7 +56,9 @@ export function DashboardHeader() {
               step="0.01"
               placeholder="0,75"
             />
-            <p className="text-xs text-muted-foreground">Preço efetivo: {effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+            <p className="text-xs text-muted-foreground">
+              Preço efetivo: {effectiveKwhPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="tariff-flag">Bandeira Tarifária</Label>
@@ -81,6 +84,7 @@ export function DashboardHeader() {
                 ))}
               </SelectContent>
             </Select>
+             <p className="text-xs text-muted-foreground">O valor da bandeira é somado ao preço base.</p>
           </div>
         </div>
       </TooltipProvider>
