@@ -22,6 +22,7 @@ interface EnergyState {
   totalConsumption: number;
   effectiveKwhPrice: number;
   estimatedCost: number;
+  tariffCost: number;
 }
 
 const EnergyContext = createContext<EnergyState | null>(null);
@@ -131,14 +132,13 @@ const useEnergyStore = (): EnergyState => {
   
   const setTariffFlag = (flag: TariffFlag) => {
     setTariffFlagState(flag);
-    const tariffCost = TARIFF_FLAG_COSTS[flag];
-    setBaseKwhPriceState(tariffCost);
   };
 
+  const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag], [tariffFlag]);
+
   const effectiveKwhPrice = useMemo(() => {
-    // The baseKwhPrice now holds the correct value, either from the tariff flag or manual input.
-    return baseKwhPrice;
-  }, [baseKwhPrice]);
+    return baseKwhPrice + tariffCost;
+  }, [baseKwhPrice, tariffCost]);
   
   const totalConsumption = useMemo(() => calculateTotalConsumption(appliances), [appliances]);
   const estimatedCost = useMemo(() => calculateEstimatedCost(totalConsumption, effectiveKwhPrice), [totalConsumption, effectiveKwhPrice]);
@@ -159,6 +159,7 @@ const useEnergyStore = (): EnergyState => {
     totalConsumption,
     effectiveKwhPrice,
     estimatedCost,
+    tariffCost,
   };
 };
 
