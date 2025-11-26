@@ -48,7 +48,13 @@ const useEnergyStore = (): EnergyState => {
       if (savedAppliances) setAppliances(JSON.parse(savedAppliances));
       if (savedConfig) {
           const config = JSON.parse(savedConfig);
-          setBaseKwhPrice(config.baseKwhPrice ?? 0.75);
+          // Correctly handle loading saved price, even if it is 0
+          if (typeof config.baseKwhPrice === 'number') {
+            setBaseKwhPrice(config.baseKwhPrice);
+          } else {
+            setBaseKwhPrice(0.75);
+          }
+
           const flag = config.tariffFlag ?? 'verde';
           // Ensure that the tariff flag exists in our options before setting
           if (Object.keys(TARIFF_FLAG_COSTS).includes(flag)) {
@@ -126,6 +132,10 @@ const useEnergyStore = (): EnergyState => {
   const deleteAppliance = (id: string) => {
     setAppliances(prev => prev.filter(a => a.id !== id));
   };
+
+  const handleSetTariffFlag = (flag: TariffFlag) => {
+      setTariffFlag(flag);
+  }
   
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag] || 0, [tariffFlag]);
 
@@ -148,7 +158,7 @@ const useEnergyStore = (): EnergyState => {
     updateAppliance,
     deleteAppliance,
     setBaseKwhPrice,
-    setTariffFlag,
+    setTariffFlag: handleSetTariffFlag,
     totalConsumption,
     effectiveKwhPrice,
     estimatedCost,
