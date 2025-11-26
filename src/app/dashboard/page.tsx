@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -33,8 +34,8 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <DashboardHeader />
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
-        <div className="lg:col-span-8 xl:col-span-9 h-full flex flex-col gap-4">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-4 p-4 overflow-hidden">
+        <div className="lg:col-span-2 h-full flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold font-headline">Planta da Casa</h2>
             <Button onClick={() => setIsModalOpen(true)}><Plus className="mr-2 h-4 w-4" /> Adicionar Cômodo</Button>
@@ -43,7 +44,7 @@ export default function DashboardPage() {
             <HousePlan rooms={rooms} selectedRoomId={selectedRoomId} setSelectedRoomId={setSelectedRoomId} />
           </div>
         </div>
-        <div className="lg:col-span-4 xl:col-span-3 h-full overflow-y-auto">
+        <div className="lg:col-span-1 h-full overflow-y-auto">
           <AppliancePanel selectedRoomId={selectedRoomId} />
         </div>
       </div>
