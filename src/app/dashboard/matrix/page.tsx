@@ -15,10 +15,10 @@ export default function MatrixPage() {
           A <strong>Matriz Energética</strong> representa o conjunto de fontes de energia utilizadas para movimentar a economia, enquanto a <strong>Matriz Elétrica</strong> abrange apenas as fontes usadas para a geração de eletricidade.
         </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start justify-center">
+      <div className="grid grid-cols-1 gap-8 items-start justify-center max-w-4xl mx-auto">
         <Card className="w-full">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">Matriz Energética Brasileira</CardTitle>
+            <CardTitle className="text-2xl">Matriz Energética Brasileira 2024</CardTitle>
             <CardDescription>Fontes de energia para transportes, indústrias e residências.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -27,7 +27,7 @@ export default function MatrixPage() {
         </Card>
         <Card className="w-full">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">Matriz Elétrica Brasileira</CardTitle>
+            <CardTitle className="text-2xl">Matriz Elétrica Brasileira 2024</CardTitle>
             <CardDescription>Fontes específicas para a geração de eletricidade.</CardDescription>
           </CardHeader>
           <CardContent>
