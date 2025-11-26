@@ -49,8 +49,7 @@ const useEnergyStore = (): EnergyState => {
       if (savedConfig) {
           const config = JSON.parse(savedConfig);
           setBaseKwhPrice(config.baseKwhPrice ?? 0.75);
-          // Fallback for old 'vermelha' value
-          const flag = config.tariffFlag === 'vermelha' ? 'vermelha_p1' : (config.tariffFlag ?? 'verde');
+          const flag = config.tariffFlag ?? 'verde';
           setTariffFlag(flag);
       }
     } catch (error) {
@@ -128,6 +127,7 @@ const useEnergyStore = (): EnergyState => {
   const tariffCost = useMemo(() => TARIFF_FLAG_COSTS[tariffFlag] || 0, [tariffFlag]);
 
   const effectiveKwhPrice = useMemo(() => {
+    // The effective price is the base price plus the cost of the tariff flag.
     return (baseKwhPrice || 0) + tariffCost;
   }, [baseKwhPrice, tariffCost]);
   
