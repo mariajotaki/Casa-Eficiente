@@ -1,4 +1,3 @@
-
 "use client"
 
 import { PieChart, Pie } from 'recharts';
@@ -37,7 +36,7 @@ export function EnergyMatrixChart() {
     return (
         <ChartContainer
             config={chartConfig}
-            className="mx-auto aspect-square h-full max-h-[400px]"
+            className="mx-auto aspect-square h-full max-h-[450px]"
         >
             <PieChart>
                 <ChartTooltip
@@ -56,7 +55,7 @@ export function EnergyMatrixChart() {
                 </Pie>
                 <ChartLegend
                     content={<ChartLegendContent nameKey="source" />}
-                    className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+                    className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1"
                 />
             </PieChart>
         </ChartContainer>
