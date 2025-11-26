@@ -57,9 +57,12 @@ export function ElectricalMatrixChart() {
                     labelLine={false}
                 >
                 </Pie>
+                <div className="mt-4 text-center">
+                    <p className="text-sm font-medium text-muted-foreground">Legenda</p>
+                </div>
                 <ChartLegend
                     content={<ChartLegendContent nameKey="source" />}
-                    className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-1"
+                    className="mt-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-1"
                 />
             </PieChart>
         </ChartContainer>
