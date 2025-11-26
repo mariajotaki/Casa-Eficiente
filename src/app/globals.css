@@ -42,6 +42,7 @@ body {
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
+    /* Matriz Energética */
     --color-petroleo: #b91c1c; /* vermelho escuro */
     --color-cana: #f97316; /* laranja */
     --color-hidraulica: #38bdf8; /* azul claro */
@@ -63,6 +64,33 @@ body {
     --color-carvao-ref: 220 18% 35%;
     --color-nuclear-ref: 224 64% 32%;
     --color-outras-nao-renovaveis-ref: 352 95% 82%;
+
+    /* Matriz Elétrica */
+    --color-eletrica-hidraulica: #38bdf8;      /* azul claro */
+    --color-eletrica-eolica: #f9a8d4;         /* rosa claro */
+    --color-eletrica-solar: #facc15;          /* amarelo */
+    --color-eletrica-gas: #14b8a6;            /* verde-azulado */
+    --color-eletrica-bagaco: #f97316;         /* laranja */
+    --color-eletrica-lixivia: #d2b48c;        /* marrom claro */
+    --color-eletrica-nuclear: #d1d5db;        /* cinza claro */
+    --color-eletrica-importacao: #b08d57;     /* marrom dourado */
+    --color-eletrica-outras-nao-renovaveis: #8b4513; /* marrom escuro */
+    --color-eletrica-carvao: #6b7280;         /* cinza escuro */
+    --color-eletrica-outras-renovaveis: #111827; /* preto azulado */
+    --color-eletrica-oleo: #ef4444;           /* vermelho */
+
+    --color-eletrica-hidraulica-ref: 204 94% 60%;
+    --color-eletrica-eolica-ref: 334 83% 82%;
+    --color-eletrica-solar-ref: 47 96% 52%;
+    --color-eletrica-gas-ref: 172 80% 40%;
+    --color-eletrica-bagaco-ref: 24 95% 55%;
+    --color-eletrica-lixivia-ref: 34 44% 69%;
+    --color-eletrica-nuclear-ref: 220 13% 83%;
+    --color-eletrica-importacao-ref: 34 39% 51%;
+    --color-eletrica-outras-nao-renovaveis-ref: 25 72% 34%;
+    --color-eletrica-carvao-ref: 220 9% 49%;
+    --color-eletrica-outras-renovaveis-ref: 222 47% 11%;
+    --color-eletrica-oleo-ref: 0 84% 60%;
   }
   .dark {
     --background: 222.2 84% 4.9%;
